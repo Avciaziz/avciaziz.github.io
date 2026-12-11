@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maghreb Hub — Idées pour un Maghreb vivant</title>
+<meta name="description" content="Des projets pensés au Maroc : artisanat, patrimoine oral, langue, médias. Et les portails officiels pour vos démarches.">
+<meta name="theme-color" content="#F8F2E7">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Maghreb Hub">
+<meta property="og:title" content="Maghreb Hub — Idées pour un Maghreb vivant">
+<meta property="og:description" content="Des projets pensés au Maroc : artisanat, patrimoine oral, langue, médias. Et les portails officiels pour vos démarches.">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23A9482A'/%3E%3Cg fill='none' stroke='%23F8F2E7' stroke-width='1.5'%3E%3Crect x='6.5' y='6.5' width='11' height='11'/%3E%3Crect x='6.5' y='6.5' width='11' height='11' transform='rotate(45 12 12)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+/* Set language and direction before first paint, so Arabic never flashes left-to-right. */
+(function(){
+  try{
+    var p = null;
+    try { p = new URLSearchParams(location.search).get('lang'); } catch(e){}
+    var saved = null;
+    try { saved = localStorage.getItem('maghreb-hub-lang'); } catch(e){}
+    var nav = (navigator.language || 'fr').toLowerCase();
+    var guess = nav.indexOf('ar') === 0 ? 'ar' : (nav.indexOf('en') === 0 ? 'en' : 'fr');
+    var lang = p || saved || guess;
+    if (['fr','ar','ary','en'].indexOf(lang) === -1) { lang = 'fr'; }
+    var d = document.documentElement;
+    d.setAttribute('lang', lang);
+    d.setAttribute('dir', (lang === 'ar' || lang === 'ary') ? 'rtl' : 'ltr');
+  }catch(e){}
+})();
+</script>
+<style>
+:root{
+  --sand:#F8F2E7;
+  --sand-2:#EFE3CF;
+  --paper:#FFFCF6;
+  --ink:#221A15;
+  --ink-soft:#4A3F37;
+  --terracotta:#A9482A;
+  --terracotta-strong:#88371D;
+  --indigo:#233166;
+  --indigo-strong:#1A2449;
+  --line:#DCCDB4;
+  --radius:16px;
+  --font-display:"Fraunces",Georgia,"Times New Roman",serif;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --font-ar-body:"Noto Naskh Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif;
+  --font-ar-display:"Noto Kufi Arabic","Geeza Pro",Tahoma,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--sand);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:1.0625rem;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,p,ul{margin:0}
+ul{list-style:none;padding:0}
+img,svg{display:block;max-width:100%}
+a{color:var(--indigo);text-underline-offset:.18em}
+a:hover{color:var(--indigo-strong)}
+::selection{background:#F2DCC0;color:var(--ink)}
+:focus-visible{outline:3px solid var(--indigo);outline-offset:3px;border-radius:6px}
+
+.wrap{width:min(100% - 2.5rem, 66rem);margin-inline:auto}
+@media (max-width:520px){.wrap{width:min(100% - 1.75rem, 66rem)}}
+
+/* ---------- skip link ---------- */
+.skip-link{
+  position:absolute;inset-inline-start:.75rem;top:-4rem;z-index:40;
+  padding:.7rem 1.1rem;border-radius:10px;
+  background:var(--indigo);color:#fff;font-weight:600;text-decoration:none;
+  transition:top .18s ease;
+}
+.skip-link:focus{top:.75rem;color:#fff}
+
+/* ---------- header ---------- */
+.site-header{background:#FCF7EC;border-bottom:1px solid var(--line)}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:.75rem 1.5rem;flex-wrap:wrap;padding-block:.85rem;
+}
+.brand{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink)}
+.brand-mark{color:var(--terracotta);flex:none;transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+.brand-mark svg{width:26px;height:26px}
+.brand:hover .brand-mark{transform:rotate(45deg)}
+.brand-name{
+  font-family:var(--font-display);font-size:1.3rem;font-weight:600;letter-spacing:-.01em;
+}
+html[dir="rtl"] .brand-name{font-family:var(--font-ar-display);letter-spacing:0;font-size:1.12rem}
+
+.lang-switch{
+  display:flex;flex-wrap:wrap;gap:2px;padding:3px;
+  border:1px solid var(--line);border-radius:999px;background:#fff;
+}
+.lang-btn{
+  font:inherit;font-size:.95rem;line-height:1;
+  padding:.62rem .85rem;min-height:44px;
+  border:0;border-radius:999px;background:transparent;
+  color:var(--ink-soft);cursor:pointer;
+  transition:background-color .15s ease,color .15s ease;
+}
+.lang-btn[lang="ar"],.lang-btn[lang="ary"]{
+  font-family:var(--font-ar-body);font-size:1rem;padding-block:.55rem;
+}
+.lang-btn:hover{background:var(--sand-2);color:var(--ink)}
+.lang-btn[aria-pressed="true"]{background:var(--terracotta-strong);color:#fff;font-weight:600}
+.lang-btn[aria-pressed="true"]:hover{background:var(--terracotta-strong);color:#fff}
+
+/* ---------- zellige band ---------- */
+.zellige-band{
+  height:22px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cg fill='none' stroke='%23A9482A' stroke-opacity='.45' stroke-width='1'%3E%3Crect x='4.5' y='4.5' width='13' height='13'/%3E%3Crect x='4.5' y='4.5' width='13' height='13' transform='rotate(45 11 11)'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat:repeat-x;
+  background-position:center;
+  border-bottom:1px solid rgba(169,72,42,.16);
+  animation:drift 90s linear infinite;
+}
+@keyframes drift{from{background-position-x:0}to{background-position-x:352px}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;padding-block:clamp(2.4rem,5.5vw,4.2rem) clamp(1.2rem,2.4vw,1.8rem)}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='66' height='66' viewBox='0 0 66 66'%3E%3Cg fill='none' stroke='%23233166' stroke-opacity='.5' stroke-width='1'%3E%3Crect x='15' y='15' width='36' height='36'/%3E%3Crect x='15' y='15' width='36' height='36' transform='rotate(45 33 33)'/%3E%3C/g%3E%3C/svg%3E");
+  opacity:.11;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 45%,transparent);
+  mask-image:linear-gradient(to bottom,transparent,#000 45%,transparent);
+}
+.hero > .wrap{position:relative;z-index:2;max-width:52rem}
+.hero-rosette{
+  position:absolute;z-index:1;inset-inline-end:3%;inset-block-start:50%;
+  width:min(26vw,300px);translate:0 -50%;
+  color:var(--terracotta);opacity:.5;pointer-events:none;
+}
+.hero-rosette svg{width:100%;height:auto}
+@media (max-width:900px){.hero-rosette{display:none}}
+.kicker{
+  font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--terracotta-strong);margin-bottom:.9rem;
+}
+h1{
+  font-family:var(--font-display);
+  font-size:clamp(1.95rem,1.15rem + 3.4vw,3.4rem);
+  font-weight:500;line-height:1.1;letter-spacing:-.015em;
+  text-wrap:balance;
+}
+.lede{
+  margin-top:1.05rem;max-width:40rem;
+  font-size:clamp(1.0625rem,.98rem + .4vw,1.18rem);
+  line-height:1.7;color:var(--ink-soft);
+}
+
+/* ---------- jump nav ---------- */
+.jump{margin-top:1.6rem}
+.jump ul{display:flex;gap:.5rem;flex-wrap:wrap}
+.jump a{
+  display:inline-flex;align-items:center;min-height:44px;
+  padding:.55rem .95rem;border-radius:999px;
+  border:1px solid var(--line);background:#FFFDF8;
+  color:var(--ink);font-size:.94rem;font-weight:500;text-decoration:none;
+  transition:border-color .15s ease,background-color .15s ease,color .15s ease;
+}
+.jump a:hover{border-color:var(--indigo);background:#fff;color:var(--indigo)}
+@media (max-width:600px){
+  .jump ul{gap:.4rem}
+  .jump a{padding:.5rem .8rem;font-size:.9rem}
+}
+
+/* ---------- groups ---------- */
+.group{padding-block:clamp(1.3rem,2.6vw,2rem);scroll-margin-block-start:1.5rem}
+.group-title{
+  display:flex;align-items:center;gap:.7rem;
+  font-family:var(--font-display);
+  font-size:clamp(1.3rem,1.1rem + .9vw,1.75rem);
+  font-weight:600;letter-spacing:-.01em;
+  padding-bottom:.7rem;margin-bottom:1.3rem;
+  border-bottom:1px solid var(--line);
+}
+.star{width:19px;height:19px;flex:none;color:var(--terracotta)}
+.cards{
+  display:grid;gap:1rem;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,19.5rem),1fr));
+}
+.card{
+  position:relative;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:1.15rem 1.2rem 1.25rem;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.card:hover{transform:translateY(-2px);box-shadow:0 12px 26px -20px rgba(34,26,21,.6);border-color:#CDB995}
+.card::before{
+  content:"";position:absolute;inset-block-start:0;inset-inline-start:1.2rem;
+  width:34px;height:3px;border-radius:0 0 3px 3px;background:var(--terracotta);
+}
+.card-cat{
+  font-size:.76rem;font-weight:600;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--terracotta-strong);margin-bottom:.4rem;
+}
+.card-title{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .6rem;
+  font-family:var(--font-display);font-size:1.22rem;font-weight:600;
+  line-height:1.3;letter-spacing:-.005em;
+}
+.alt-name{
+  display:none;direction:ltr;unicode-bidi:isolate;
+  font-family:var(--font-body);font-size:.78rem;font-weight:500;
+  color:#7A6B5E;
+}
+html[dir="rtl"] .alt-name{display:inline-block}
+.card-desc{margin-top:.5rem;color:var(--ink-soft);font-size:1rem;line-height:1.62}
+
+/* ---------- notice ---------- */
+.notice{
+  display:flex;gap:.75rem;align-items:flex-start;
+  background:#FFF6E4;border:1px solid #E3CFA6;
+  border-inline-start:4px solid var(--terracotta);
+  border-radius:12px;padding:.95rem 1.1rem;
+  color:#43301F;font-size:1rem;line-height:1.6;
+  margin-bottom:1.3rem;
+}
+.notice svg{width:20px;height:20px;flex:none;margin-block-start:.2em;color:var(--terracotta-strong)}
+
+/* ---------- portals ---------- */
+.portals{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,19.5rem),1fr))}
+.portal{
+  display:flex;align-items:center;justify-content:space-between;gap:.9rem;
+  background:var(--paper);border:1px solid var(--line);border-radius:12px;
+  padding:.95rem 1.05rem;text-decoration:none;color:var(--ink);
+  transition:border-color .15s ease,background-color .15s ease,transform .15s ease;
+}
+.portal:hover{border-color:var(--indigo);background:#fff;transform:translateY(-1px);color:var(--ink)}
+.portal-text{display:block;min-width:0}
+.portal-name{display:block;font-weight:600;color:var(--indigo);font-size:1.02rem;line-height:1.4}
+.portal-desc{display:block;color:var(--ink-soft);font-size:.95rem;line-height:1.5;margin-top:.1rem}
+.portal-host{
+  display:inline-block;margin-top:.4rem;
+  direction:ltr;unicode-bidi:isolate;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.78rem;letter-spacing:.01em;color:#6B5E52;
+}
+.portal-arrow{flex:none;color:var(--terracotta);width:18px;height:18px}
+html[dir="rtl"] .portal-arrow{transform:scaleX(-1)}
+
+/* ---------- footer ---------- */
+.site-footer{
+  margin-top:clamp(2.2rem,4.5vw,3.4rem);
+  border-top:1px solid var(--line);background:#FCF7EC;
+  padding-block:1.5rem;
+}
+.footer-inner{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:baseline;justify-content:space-between}
+.site-footer p{color:var(--ink-soft);font-size:.95rem;line-height:1.6;max-width:44rem}
+.top-link{font-size:.92rem;font-weight:500;white-space:nowrap}
+
+/* ---------- arabic typography ---------- */
+html[lang="ar"] body,html[lang="ary"] body{
+  font-family:var(--font-ar-body);
+  font-size:1.16rem;
+  line-height:1.95;
+}
+html[lang="ar"] h1,html[lang="ary"] h1,
+html[lang="ar"] .group-title,html[lang="ary"] .group-title,
+html[lang="ar"] .card-title,html[lang="ary"] .card-title{
+  font-family:var(--font-ar-display);letter-spacing:0;
+}
+html[lang="ar"] h1,html[lang="ary"] h1{line-height:1.4;font-weight:500;letter-spacing:0}
+html[lang="ar"] .kicker,html[lang="ary"] .kicker,
+html[lang="ar"] .card-cat,html[lang="ary"] .card-cat{
+  letter-spacing:0;text-transform:none;font-size:.92rem;
+}
+html[lang="ar"] .lede,html[lang="ary"] .lede{line-height:1.9}
+html[lang="ar"] .card-desc,html[lang="ary"] .card-desc{line-height:1.9}
+html[lang="ar"] .card-title,html[lang="ary"] .card-title{font-size:1.1rem;line-height:1.6}
+html[lang="ar"] .jump a,html[lang="ary"] .jump a{font-size:1rem}
+html[lang="ar"] .portal-name,html[lang="ary"] .portal-name{font-size:1.05rem}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+  .card:hover,.portal:hover{transform:none}
+}
+</style>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="star8" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+      <rect x="4.5" y="4.5" width="15" height="15"/>
+      <rect x="4.5" y="4.5" width="15" height="15" transform="rotate(45 12 12)"/>
+    </g>
+  </symbol>
+  <symbol id="arrow" viewBox="0 0 24 24">
+    <path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="info" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 11v5.5M12 7.8v.2"/>
+    </g>
+  </symbol>
+</svg>
+<a class="skip-link" href="#main" data-i18n="skip">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#star8"/></svg></span>
+      <span class="brand-name">Maghreb Hub</span>
+    </a>
+    <div class="lang-switch" role="group" aria-label="Langue" data-i18n-aria="langGroup">
+      <button type="button" class="lang-btn" data-set-lang="fr" lang="fr" aria-pressed="true">Français</button>
+      <button type="button" class="lang-btn" data-set-lang="ar" lang="ar" aria-pressed="false">العربية</button>
+      <button type="button" class="lang-btn" data-set-lang="ary" lang="ary" aria-pressed="false">الدارجة</button>
+      <button type="button" class="lang-btn" data-set-lang="en" lang="en" aria-pressed="false">English</button>
+    </div>
+  </div>
+  <div class="zellige-band" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-rosette" aria-hidden="true"><svg viewBox="0 0 240 240" focusable="false">
+      <g fill="none" stroke="currentColor" stroke-width="1.3">
+        <circle cx="120" cy="120" r="113" stroke-opacity=".4"/>
+        <rect x="28" y="28" width="184" height="184" stroke-opacity=".5"/>
+        <rect x="28" y="28" width="184" height="184" transform="rotate(45 120 120)" stroke-opacity=".5"/>
+        <rect x="62" y="62" width="116" height="116" stroke-opacity=".7"/>
+        <rect x="62" y="62" width="116" height="116" transform="rotate(45 120 120)" stroke-opacity=".7"/>
+        <circle cx="120" cy="120" r="58" stroke-opacity=".45"/>
+        <path d="M120 66 138 102 174 120 138 138 120 174 102 138 66 120 102 102Z" stroke-opacity=".85"/>
+        <circle cx="120" cy="120" r="16" stroke-opacity=".55"/>
+        <path d="M120 4v13M120 223v13M4 120h13M223 120h13" stroke-opacity=".4"/>
+      </g>
+    </svg></div>
+    <div class="wrap">
+      <p class="kicker" data-i18n="kicker">Idées pour le Maroc</p>
+      <h1 data-i18n="heroTitle">Idées pour un Maghreb vivant, en darija et en amazigh</h1>
+      <p class="lede" data-i18n="lede">Des projets pensés au Maroc : artisanat, patrimoine oral, langue, festivals, journalisme et chaîne industrielle. Et au bout, les portails officiels pour les démarches administratives et sociales.</p>
+      <nav class="jump" aria-label="Sections de la page" data-i18n-aria="jumpLabel">
+        <ul>
+          <li><a href="#g1" data-i18n="jump1">Artisanat</a></li>
+          <li><a href="#g2" data-i18n="jump2">Langue et médias</a></li>
+          <li><a href="#g3" data-i18n="jump3">Services publics</a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="group" aria-labelledby="g1">
+    <div class="wrap">
+      <h2 class="group-title" id="g1"><svg class="star" aria-hidden="true"><use href="#star8"/></svg><span data-i18n="s1Title">Artisanat et tourisme</span></h2>
+      <ul class="cards">
+        <li class="card">
+          <p class="card-cat" data-i18n="p1cat">Patrimoine oral</p>
+          <h3 class="card-title"><span data-i18n="p1name">Hikaya</span><span class="alt-name" data-alt="p1latin" aria-hidden="true"></span></h3>
+          <p class="card-desc" data-i18n="p1desc">Les anciens racontent contes, proverbes et souvenirs de leur ville ou douar, en vidéo ou audio, sous-titrés et classés par région.</p>
+        </li>
+        <li class="card">
+          <p class="card-cat" data-i18n="p2cat">Artisanat</p>
+          <h3 class="card-title"><span data-i18n="p2name">Zellige Studio</span><span class="alt-name" data-alt="p2latin" aria-hidden="true"></span></h3>
+          <p class="card-desc" data-i18n="p2desc">Dessiner un motif géométrique, obtenir le plan de découpe pour le maâlem, puis commander son zellige auprès d'artisans de Fès ou Safi.</p>
+        </li>
+        <li class="card">
+          <p class="card-cat" data-i18n="p3cat">Visite en direct</p>
+          <h3 class="card-title"><span data-i18n="p3name">Atelier Live</span><span class="alt-name" data-alt="p3latin" aria-hidden="true"></span></h3>
+          <p class="card-desc" data-i18n="p3desc">Visites en direct des teintureries, potiers et forgerons des médinas, avec réservation d'une pièce unique à la fin.</p>
+        </li>
+        <li class="card">
+          <p class="card-cat" data-i18n="p4cat">Patrimoine bâti</p>
+          <h3 class="card-title"><span data-i18n="p4name">Qsour</span><span class="alt-name" data-alt="p4latin" aria-hidden="true"></span></h3>
+          <p class="card-desc" data-i18n="p4desc">Carte des ksour et kasbahs avec l'état de restauration de chacun, des guides locaux et un soutien direct aux chantiers.</p>
+        </li>
+        <li class="card">
+          <p class="card-cat" data-i18n="p5cat">Calendrier</p>
+          <h3 class="card-title"><span data-i18n="p5name">Mawassim</span><span class="alt-name" data-alt="p5latin" aria-hidden="true"></span></h3>
+          <p class="card-desc" data-i18n="p5desc">Les moussems et festivals (Gnaoua à Essaouira, roses à Kelâat M'Gouna, dattes à Erfoud) avec accueil chez les familles locales.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="group" aria-labelledby="g2">
+    <div class="wrap">
+      <h2 class="group-title" id="g2"><svg class="star" aria-hidden="true"><use href="#star8"/></svg><span data-i18n="s2Title">Langue, savoir et médias</span></h2>
+      <ul class="cards">
+        <li class="card">
+          <p class="card-cat" data-i18n="p6cat">Langue</p>
+          <h3 class="card-title"><span data-i18n="p6name">Tifinagh Lab</span><span class="alt-name" data-alt="p6latin" aria-hidden="true"></span></h3>
+          <p class="card-desc" data-i18n="p6desc">Apprendre à écrire le tifinagh avec des exercices interactifs, un dictionnaire des variantes (tachelhit, tamazight, tarifit) et des enregistrements de locuteurs natifs.</p>
+        </li>
+        <li class="card">
+          <p class="card-cat" data-i18n="p7cat">Dictionnaire</p>
+          <h3 class="card-title"><span data-i18n="p7name">Darija Vivante</span><span class="alt-name" data-alt="p7latin" aria-hidden="true"></span></h3>
+          <p class="card-desc" data-i18n="p7desc">Un dictionnaire participatif de la darija marocaine, avec exemples réels, prononciation audio et une version pour la diaspora.</p>
+        </li>
+        <li class="card">
+          <p class="card-cat" data-i18n="p8cat">Journalisme</p>
+          <h3 class="card-title"><span data-i18n="p8name">Observatoire des marchés publics</span><span class="alt-name" data-alt="p8latin" aria-hidden="true"></span></h3>
+          <p class="card-desc" data-i18n="p8desc">Suivi des marchés et budgets publics dans le secteur de la défense, expliqué en langage simple, avec la source officielle de chaque chiffre.</p>
+        </li>
+        <li class="card">
+          <p class="card-cat" data-i18n="p9cat">Formation</p>
+          <h3 class="card-title"><span data-i18n="p9name">Newsroom Verify</span><span class="alt-name" data-alt="p9latin" aria-hidden="true"></span></h3>
+          <p class="card-desc" data-i18n="p9desc">Formation et outils pour vérifier photos et vidéos (OSINT) et repérer les fausses informations, surtout en période de crise.</p>
+        </li>
+        <li class="card">
+          <p class="card-cat" data-i18n="p10cat">Industrie</p>
+          <h3 class="card-title"><span data-i18n="p10name">Sous-traitance Maroc</span><span class="alt-name" data-alt="p10latin" aria-hidden="true"></span></h3>
+          <p class="card-desc" data-i18n="p10desc">Une plateforme qui relie les PME marocaines aux grands donneurs d'ordre (mécanique, électronique, logistique) et les aide sur les normes de qualité.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="group" aria-labelledby="g3">
+    <div class="wrap">
+      <h2 class="group-title" id="g3"><svg class="star" aria-hidden="true"><use href="#star8"/></svg><span data-i18n="s3Title">Services publics</span></h2>
+      <p class="notice"><svg aria-hidden="true"><use href="#info"/></svg><span data-i18n="warn">Liens vers les sites officiels. Vérifiez l'adresse dans votre navigateur avant de saisir des informations personnelles.</span></p>
+      <ul class="portals">
+        <li><a class="portal" href="https://www.maroc.ma/fr/services-numeriques/grand-public">
+          <span class="portal-text"><span class="portal-name" data-i18n="l1name">Maroc.ma : grand public</span><span class="portal-desc" data-i18n="l1desc">Services numériques pour les citoyens</span><span class="portal-host">www.maroc.ma</span></span>
+          <svg class="portal-arrow" aria-hidden="true"><use href="#arrow"/></svg>
+        </a></li>
+        <li><a class="portal" href="https://www.maroc.ma/fr/services-numeriques/entreprises-professionnels">
+          <span class="portal-text"><span class="portal-name" data-i18n="l2name">Maroc.ma : entreprises et professionnels</span><span class="portal-desc" data-i18n="l2desc">Démarches pour les entreprises et les professionnels</span><span class="portal-host">www.maroc.ma</span></span>
+          <svg class="portal-arrow" aria-hidden="true"><use href="#arrow"/></svg>
+        </a></li>
+        <li><a class="portal" href="https://www.finances.gov.ma">
+          <span class="portal-text"><span class="portal-name" data-i18n="l3name">Ministère des Finances (DGI)</span><span class="portal-desc" data-i18n="l3desc">Impôts et déclarations fiscales</span><span class="portal-host">www.finances.gov.ma</span></span>
+          <svg class="portal-arrow" aria-hidden="true"><use href="#arrow"/></svg>
+        </a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p data-i18n="footer">Maghreb Hub : page de présentation des idées. Les projets sont à l'étude.</p>
+    <p class="top-link"><a href="#top" data-i18n="backTop">Haut de page</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var I18N = {
+ "fr": {
+  "docTitle": "Maghreb Hub — Idées pour un Maghreb vivant",
+  "metaDesc": "Des projets pensés au Maroc : artisanat, patrimoine oral, langue, médias. Et les portails officiels pour vos démarches.",
+  "skip": "Aller au contenu",
+  "langGroup": "Langue",
+  "jumpLabel": "Sections de la page",
+  "kicker": "Idées pour le Maroc",
+  "heroTitle": "Idées pour un Maghreb vivant, en darija et en amazigh",
+  "lede": "Des projets pensés au Maroc : artisanat, patrimoine oral, langue, festivals, journalisme et chaîne industrielle. Et au bout, les portails officiels pour les démarches administratives et sociales.",
+  "jump1": "Artisanat",
+  "jump2": "Langue et médias",
+  "jump3": "Services publics",
+  "s1Title": "Artisanat et tourisme",
+  "s2Title": "Langue, savoir et médias",
+  "s3Title": "Services publics",
+  "warn": "Liens vers les sites officiels. Vérifiez l'adresse dans votre navigateur avant de saisir des informations personnelles.",
+  "footer": "Maghreb Hub : page de présentation des idées. Les projets sont à l'étude.",
+  "backTop": "Haut de page",
+  "l1name": "Maroc.ma : grand public",
+  "l1desc": "Services numériques pour les citoyens",
+  "l2name": "Maroc.ma : entreprises et professionnels",
+  "l2desc": "Démarches pour les entreprises et les professionnels",
+  "l3name": "Ministère des Finances (DGI)",
+  "l3desc": "Impôts et déclarations fiscales",
+  "p1cat": "Patrimoine oral",
+  "p1name": "Hikaya",
+  "p1desc": "Les anciens racontent contes, proverbes et souvenirs de leur ville ou douar, en vidéo ou audio, sous-titrés et classés par région.",
+  "p2cat": "Artisanat",
+  "p2name": "Zellige Studio",
+  "p2desc": "Dessiner un motif géométrique, obtenir le plan de découpe pour le maâlem, puis commander son zellige auprès d'artisans de Fès ou Safi.",
+  "p3cat": "Visite en direct",
+  "p3name": "Atelier Live",
+  "p3desc": "Visites en direct des teintureries, potiers et forgerons des médinas, avec réservation d'une pièce unique à la fin.",
+  "p4cat": "Patrimoine bâti",
+  "p4name": "Qsour",
+  "p4desc": "Carte des ksour et kasbahs avec l'état de restauration de chacun, des guides locaux et un soutien direct aux chantiers.",
+  "p5cat": "Calendrier",
+  "p5name": "Mawassim",
+  "p5desc": "Les moussems et festivals (Gnaoua à Essaouira, roses à Kelâat M'Gouna, dattes à Erfoud) avec accueil chez les familles locales.",
+  "p6cat": "Langue",
+  "p6name": "Tifinagh Lab",
+  "p6desc": "Apprendre à écrire le tifinagh avec des exercices interactifs, un dictionnaire des variantes (tachelhit, tamazight, tarifit) et des enregistrements de locuteurs natifs.",
+  "p7cat": "Dictionnaire",
+  "p7name": "Darija Vivante",
+  "p7desc": "Un dictionnaire participatif de la darija marocaine, avec exemples réels, prononciation audio et une version pour la diaspora.",
+  "p8cat": "Journalisme",
+  "p8name": "Observatoire des marchés publics",
+  "p8desc": "Suivi des marchés et budgets publics dans le secteur de la défense, expliqué en langage simple, avec la source officielle de chaque chiffre.",
+  "p9cat": "Formation",
+  "p9name": "Newsroom Verify",
+  "p9desc": "Formation et outils pour vérifier photos et vidéos (OSINT) et repérer les fausses informations, surtout en période de crise.",
+  "p10cat": "Industrie",
+  "p10name": "Sous-traitance Maroc",
+  "p10desc": "Une plateforme qui relie les PME marocaines aux grands donneurs d'ordre (mécanique, électronique, logistique) et les aide sur les normes de qualité.",
+  "p1latin": "",
+  "p2latin": "",
+  "p3latin": "",
+  "p4latin": "",
+  "p5latin": "",
+  "p6latin": "",
+  "p7latin": "",
+  "p8latin": "",
+  "p9latin": "",
+  "p10latin": ""
+ },
+ "ar": {
+  "docTitle": "Maghreb Hub — أفكار لمغرب حيّ بالدارجة والأمازيغية",
+  "metaDesc": "مشاريع فُكِّرت في المغرب: الصناعة التقليدية، التراث الشفهي، اللغة، الإعلام. والبوابات الرسمية لمساطركم الإدارية.",
+  "skip": "تجاوز إلى المحتوى",
+  "langGroup": "اللغة",
+  "jumpLabel": "أقسام الصفحة",
+  "kicker": "أفكار للمغرب",
+  "heroTitle": "أفكار لمغرب حيّ، بالدارجة والأمازيغية",
+  "lede": "مشاريع فُكِّرت في المغرب: الصناعة التقليدية، التراث الشفهي، اللغة، المهرجانات، الصحافة والسلسلة الصناعية. وفي الأخير، البوابات الرسمية للمساطر الإدارية والاجتماعية.",
+  "jump1": "الصناعة التقليدية",
+  "jump2": "اللغة والإعلام",
+  "jump3": "الخدمات العمومية",
+  "s1Title": "الصناعة التقليدية والسياحة",
+  "s2Title": "اللغة والمعرفة والإعلام",
+  "s3Title": "الخدمات العمومية",
+  "warn": "روابط إلى المواقع الرسمية. تحقّقوا من العنوان في متصفحكم قبل إدخال أي معلومات شخصية.",
+  "footer": "Maghreb Hub: صفحة تقديم الأفكار. المشاريع في مرحلة الدراسة.",
+  "backTop": "إلى أعلى الصفحة",
+  "l1name": "Maroc.ma: للعموم",
+  "l1desc": "خدمات رقمية للمواطنين",
+  "l2name": "Maroc.ma: المقاولات والمهنيون",
+  "l2desc": "مساطر المقاولات والمهنيين",
+  "l3name": "وزارة المالية (المديرية العامة للضرائب)",
+  "l3desc": "الضرائب والتصاريح الضريبية",
+  "p1cat": "التراث الشفهي",
+  "p1name": "حكاية",
+  "p1desc": "يروي الكبار حكايات وأمثالاً وذكريات عن مدينتهم أو دوارهم، بالفيديو أو الصوت، مع ترجمة وترتيب حسب الجهة.",
+  "p2cat": "الصناعة التقليدية",
+  "p2name": "استوديو الزليج",
+  "p2desc": "ترسمون نقشاً هندسياً، فتحصلون على مخطط القصّ للصانع المعلّم، ثم تطلبون زليجكم من صنّاع فاس أو آسفي.",
+  "p3cat": "زيارة مباشرة",
+  "p3name": "ورشة مباشرة",
+  "p3desc": "زيارات مباشرة إلى المصابغ والخزّافين والحدّادين في المدن العتيقة، مع إمكانية حجز قطعة فريدة في النهاية.",
+  "p4cat": "التراث المعماري",
+  "p4name": "قصور",
+  "p4desc": "خريطة للقصور والقصبات مع حالة الترميم في كل واحدة، ومرشدين محليين ودعم مباشر لورشات البناء.",
+  "p5cat": "التقويم",
+  "p5name": "مواسم",
+  "p5desc": "المواسم والمهرجانات (كناوة في الصويرة، الورود في قلعة مݣونة، التمور في أرفود) مع الإقامة عند أسر محلية.",
+  "p6cat": "اللغة",
+  "p6name": "مختبر تيفيناغ",
+  "p6desc": "تعلّم كتابة تيفيناغ بتمارين تفاعلية، ومعجم للصيغ (تشلحيت، تمازيغت، تاريفيت) وتسجيلات لناطقين أصليين.",
+  "p7cat": "معجم",
+  "p7name": "الدارجة الحيّة",
+  "p7desc": "معجم تشاركي للدارجة المغربية، بأمثلة واقعية ونطق صوتي ونسخة خاصة بالمغاربة في المهجر.",
+  "p8cat": "الصحافة",
+  "p8name": "مرصد الصفقات العمومية",
+  "p8desc": "تتبّع الصفقات والميزانيات العمومية في قطاع الدفاع، بلغة بسيطة، مع المصدر الرسمي لكل رقم.",
+  "p9cat": "تكوين",
+  "p9name": "نيوزروم فيريفاي",
+  "p9desc": "تكوين وأدوات للتحقق من الصور والفيديوهات (OSINT) وكشف الأخبار الزائفة، خاصة في أوقات الأزمات.",
+  "p10cat": "الصناعة",
+  "p10name": "المناولة المغربية",
+  "p10desc": "منصة تربط المقاولات المغربية الصغيرة والمتوسطة بكبار الطالبين (الميكانيك، الإلكترونيك، اللوجستيك) وتساعدها على استيفاء معايير الجودة.",
+  "p1latin": "Hikaya",
+  "p2latin": "Zellige Studio",
+  "p3latin": "Atelier Live",
+  "p4latin": "Qsour",
+  "p5latin": "Mawassim",
+  "p6latin": "Tifinagh Lab",
+  "p7latin": "Darija Vivante",
+  "p8latin": "Observatoire des marchés publics",
+  "p9latin": "Newsroom Verify",
+  "p10latin": "Sous-traitance Maroc"
+ },
+ "ary": {
+  "docTitle": "Maghreb Hub — أفكار لمغرب حيّ بالدارجة والأمازيغية",
+  "metaDesc": "مشاريع مفكّرين فيها فالمغرب: الصناعة التقليدية، التراث، اللغة، الإعلام. والبوابات الرسمية باش تنجز الأمور ديالك.",
+  "skip": "دوز للمحتوى",
+  "langGroup": "اللغة",
+  "jumpLabel": "أقسام الصفحة",
+  "kicker": "أفكار للمغرب",
+  "heroTitle": "أفكار لمغرب حيّ، بالدارجة والأمازيغية",
+  "lede": "مشاريع مفكّرين فيها فالمغرب: الصناعة التقليدية، التراث اللي كايتقال، اللغة، المهرجانات، الصحافة وسلسلة الصناعة. وفالآخر، البوابات الرسمية ديال الأمور الإدارية والاجتماعية.",
+  "jump1": "الصناعة التقليدية",
+  "jump2": "اللغة والإعلام",
+  "jump3": "الخدمات العمومية",
+  "s1Title": "الصناعة التقليدية والسياحة",
+  "s2Title": "اللغة والمعرفة والإعلام",
+  "s3Title": "الخدمات العمومية",
+  "warn": "هادو روابط للمواقع الرسمية. شوفو العنوان مزيان فالمتصفح قبل ما تدخّلو أي معلومة شخصية.",
+  "footer": "Maghreb Hub: صفحة كاتعرّف بالأفكار. المشاريع مازال فالدراسة.",
+  "backTop": "طلع للفوق",
+  "l1name": "Maroc.ma: للعموم",
+  "l1desc": "خدمات رقمية للمواطنين",
+  "l2name": "Maroc.ma: المقاولات والمهنيين",
+  "l2desc": "المساطر ديال المقاولات والمهنيين",
+  "l3name": "وزارة المالية (الضرائب)",
+  "l3desc": "الضرائب والتصاريح",
+  "p1cat": "التراث اللي كايتقال",
+  "p1name": "حكاية",
+  "p1desc": "الكبار كايعاودو لينا الحكايات والأمثال والذكريات ديال مدينتهم ولا دوارهم، فالفيديو ولا الصوت، مكتوبين ومصنّفين حسب الجهة.",
+  "p2cat": "الصناعة التقليدية",
+  "p2name": "استوديو الزليج",
+  "p2desc": "ترسم نقش هندسي، تاخد خريطة القصّ ديال المعلّم، ومن بعد تطلب الزليج ديالك من صنّاع فاس ولا آسفي.",
+  "p3cat": "زيارة على المباشر",
+  "p3name": "ورشة لايف",
+  "p3desc": "زيارات على المباشر للصباغة والفخّارين والحدّادين فالمدينة العتيقة، وفالآخر تقدر تحجز قطعة وحدة خاصة بيك.",
+  "p4cat": "التراث المبني",
+  "p4name": "قصور",
+  "p4desc": "خريطة ديال القصور والقصبات، وكل واحدة وفيها حالة الترميم ديالها، مع مرشدين من المنطقة ودعم مباشر للورشة.",
+  "p5cat": "التقويم",
+  "p5name": "مواسم",
+  "p5desc": "المواسم والمهرجانات (كناوة فالصويرة، الورد فقلعة مݣونة، التمر فأرفود) مع الضيافة عند عائلات من المنطقة.",
+  "p6cat": "اللغة",
+  "p6name": "مختبر تيفيناغ",
+  "p6desc": "تعلّم كتابة تيفيناغ بتمارين كاتفاعل معاك، ومعجم ديال اللهجات (تشلحيت، تمازيغت، تاريفيت) وتسجيلات ديال ناس كايهضرو بيها.",
+  "p7cat": "معجم",
+  "p7name": "الدارجة الحيّة",
+  "p7desc": "معجم تشاركي ديال الدارجة المغربية، بأمثلة من الواقع، والنطق بالصوت، ونسخة خاصة بالمغاربة اللي برّا.",
+  "p8cat": "الصحافة",
+  "p8name": "مرصد الصفقات العمومية",
+  "p8desc": "متابعة الصفقات والميزانيات العمومية فمجال الدفاع، بكلام ساهل، ومع كل رقم المصدر الرسمي ديالو.",
+  "p9cat": "التكوين",
+  "p9name": "نيوزروم فيريفاي",
+  "p9desc": "تكوين وأدوات باش تتحقق من التصاور والفيديوهات (OSINT) وتكشف الأخبار الكاذبة، خاصة فوقت الأزمات.",
+  "p10cat": "الصناعة",
+  "p10name": "المناولة المغربية",
+  "p10desc": "منصة كاتربط المقاولات الصغيرة والمتوسطة المغربية مع كبار الطالبين (الميكانيك، الإلكترونيك، اللوجستيك) وكاتعاونهم على معايير الجودة.",
+  "p1latin": "Hikaya",
+  "p2latin": "Zellige Studio",
+  "p3latin": "Atelier Live",
+  "p4latin": "Qsour",
+  "p5latin": "Mawassim",
+  "p6latin": "Tifinagh Lab",
+  "p7latin": "Darija Vivante",
+  "p8latin": "Observatoire des marchés publics",
+  "p9latin": "Newsroom Verify",
+  "p10latin": "Sous-traitance Maroc"
+ },
+ "en": {
+  "docTitle": "Maghreb Hub — Ideas for a living Maghreb",
+  "metaDesc": "Projects designed in Morocco: craft, oral heritage, language, media. And the official portals for your paperwork.",
+  "skip": "Skip to content",
+  "langGroup": "Language",
+  "jumpLabel": "Page sections",
+  "kicker": "Ideas for Morocco",
+  "heroTitle": "Ideas for a living Maghreb, in Darija and Amazigh",
+  "lede": "Projects designed in Morocco: craft, oral heritage, language, festivals, journalism and the industrial supply chain. And at the end, the official portals for administrative and social procedures.",
+  "jump1": "Craft",
+  "jump2": "Language and media",
+  "jump3": "Public services",
+  "s1Title": "Craft and tourism",
+  "s2Title": "Language, knowledge and media",
+  "s3Title": "Public services",
+  "warn": "Links to official websites. Check the address in your browser before you enter personal information.",
+  "footer": "Maghreb Hub: a page presenting the ideas. The projects are at the study stage.",
+  "backTop": "Back to top",
+  "l1name": "Maroc.ma: for the general public",
+  "l1desc": "Digital services for citizens",
+  "l2name": "Maroc.ma: businesses and professionals",
+  "l2desc": "Procedures for businesses and professionals",
+  "l3name": "Ministry of Finance (DGI)",
+  "l3desc": "Taxes and tax returns",
+  "p1cat": "Oral heritage",
+  "p1name": "Hikaya",
+  "p1desc": "Elders tell stories, proverbs and memories of their town or douar, on video or audio, subtitled and sorted by region.",
+  "p2cat": "Craft",
+  "p2name": "Zellige Studio",
+  "p2desc": "Draw a geometric pattern, get the cutting plan for the maâlem, then order your zellige from craftspeople in Fès or Safi.",
+  "p3cat": "Live tour",
+  "p3name": "Atelier Live",
+  "p3desc": "Live visits to the dye works, potters and blacksmiths of the medinas, with a one-off piece you can book at the end.",
+  "p4cat": "Built heritage",
+  "p4name": "Qsour",
+  "p4desc": "A map of the ksour and kasbahs with the restoration status of each one, local guides and direct support for the building work.",
+  "p5cat": "Calendar",
+  "p5name": "Mawassim",
+  "p5desc": "The moussems and festivals (Gnaoua in Essaouira, roses in Kelâat M'Gouna, dates in Erfoud) with stays with local families.",
+  "p6cat": "Language",
+  "p6name": "Tifinagh Lab",
+  "p6desc": "Learn to write Tifinagh with interactive exercises, a dictionary of the variants (Tachelhit, Tamazight, Tarifit) and recordings of native speakers.",
+  "p7cat": "Dictionary",
+  "p7name": "Darija Vivante",
+  "p7desc": "A participatory dictionary of Moroccan Darija, with real examples, audio pronunciation and a version for the diaspora.",
+  "p8cat": "Journalism",
+  "p8name": "Public procurement observatory",
+  "p8desc": "Tracking public contracts and budgets in the defence sector, explained in plain language, with the official source for every figure.",
+  "p9cat": "Training",
+  "p9name": "Newsroom Verify",
+  "p9desc": "Training and tools to verify photos and videos (OSINT) and spot false information, especially in times of crisis.",
+  "p10cat": "Industry",
+  "p10name": "Morocco subcontracting",
+  "p10desc": "A platform that connects Moroccan SMEs with large buyers (mechanical, electronics, logistics) and helps them meet quality standards.",
+  "p1latin": "",
+  "p2latin": "",
+  "p3latin": "",
+  "p4latin": "",
+  "p5latin": "",
+  "p6latin": "",
+  "p7latin": "",
+  "p8latin": "",
+  "p9latin": "",
+  "p10latin": ""
+ }
+};
+  var OG = { fr:'fr_FR', en:'en_US', ar:'ar_MA', ary:'ar_MA' };
+  var RTL = { ar: true, ary: true };
+  var html = document.documentElement;
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-set-lang]'));
+
+  function apply(lang){
+    var d = I18N[lang] || I18N.fr;
+    var dir = RTL[lang] ? 'rtl' : 'ltr';
+    html.setAttribute('lang', lang);
+    html.setAttribute('dir', dir);
+    document.title = d.docTitle;
+
+    var i, el, v;
+    var metas = {
+      'meta[name="description"]': d.metaDesc,
+      'meta[property="og:title"]': d.docTitle,
+      'meta[property="og:description"]': d.metaDesc,
+      'meta[property="og:locale"]': OG[lang] || 'fr_FR'
+    };
+    for (var sel in metas) {
+      if (metas.hasOwnProperty(sel)) {
+        el = document.querySelector(sel);
+        if (el) { el.setAttribute('content', metas[sel]); }
+      }
+    }
+
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (i = 0; i < nodes.length; i++) {
+      el = nodes[i];
+      v = d[el.getAttribute('data-i18n')];
+      if (typeof v === 'string') { el.textContent = v; }
+    }
+    var alts = document.querySelectorAll('[data-alt]');
+    for (i = 0; i < alts.length; i++) {
+      el = alts[i];
+      el.textContent = (dir === 'rtl') ? (d[el.getAttribute('data-alt')] || '') : '';
+    }
+    var groups = document.querySelectorAll('[data-i18n-aria]');
+    for (i = 0; i < groups.length; i++) {
+      el = groups[i];
+      el.setAttribute('aria-label', d[el.getAttribute('data-i18n-aria')] || '');
+    }
+    for (i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute('aria-pressed',
+        buttons[i].getAttribute('data-set-lang') === lang ? 'true' : 'false');
+    }
+    try { localStorage.setItem('maghreb-hub-lang', lang); } catch(e){}
+    try {
+      var u = new URL(location.href);
+      if (lang === 'fr') { u.searchParams.delete('lang'); } else { u.searchParams.set('lang', lang); }
+      history.replaceState(null, '', u.toString());
+    } catch(e){}
+  }
+
+  for (var j = 0; j < buttons.length; j++) {
+    buttons[j].addEventListener('click', function(){
+      apply(this.getAttribute('data-set-lang'));
+    });
+  }
+
+  apply(I18N[html.getAttribute('lang')] ? html.getAttribute('lang') : 'fr');
+})();
+</script>
+</body>
+</html>
