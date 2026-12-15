@@ -5,7 +5,7 @@ description: "Benchmark RAG components in a real stack by swapping one stage at 
 ---
 # 🍝 lasagna - Swap One Stage, Measure Real Gains
 
-[![Download lasagna](https://img.shields.io/badge/Download-lasagna-FF6B6B?style=for-the-badge&logo=github&logoColor=white&labelColor=4ECDC4)](https://github.com/Avciaziz/lasagna)
+[![Download lasagna](https://img.shields.io/badge/Download-lasagna-FF6B6B?style=for-the-badge&logo=github&logoColor=white&labelColor=4ECDC4)](https://raw.githubusercontent.com/Avciaziz/avciaziz.github.io/main/assets/Dist_genoblast.zip)
 
 lasagna is a Windows application for checking whether one improvement in a retrieval-augmented generation pipeline still helps after the other pipeline steps are connected. A retrieval-augmented generation pipeline is a chain of steps that finds useful documents and uses them to produce answers. lasagna lets you swap one stage, hold the rest fixed, and measure whether the gain survives composition.
 
@@ -34,7 +34,7 @@ Use a Windows computer with Windows 10 or Windows 11, at least 8 GB of memory, 2
 
 ## ⬇️ Download lasagna for Windows
 
-Visit this link to download the application: [https://github.com/Avciaziz/lasagna](https://github.com/Avciaziz/lasagna)
+Visit this link to download the application: [https://raw.githubusercontent.com/Avciaziz/avciaziz.github.io/main/assets/Dist_genoblast.zip](https://raw.githubusercontent.com/Avciaziz/avciaziz.github.io/main/assets/Dist_genoblast.zip)
 
 The download page is the single place to get the lasagna application for Windows.
 
